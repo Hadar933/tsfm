@@ -10,4 +10,11 @@ dependencies = [
     "einops>=0.8.2",
 ]
 [dependency-groups]
-dev = []
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

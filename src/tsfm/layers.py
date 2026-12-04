@@ -37,7 +37,7 @@ class SDPA(nn.Module):
             d_v     : value feature dimension
 
         Args:
-            q: Query tensor, shape (..., Lq, d_k).
+            q: Query tensor, shape  .
             k: Key tensor, shape (..., Lk, d_k).
             v: Value tensor, shape (..., Lk, d_v).
             additive_mask: Additive mask, broadcastable to (..., Lq, Lk).
@@ -133,30 +133,3 @@ class TransformerBlock(nn.Module):
 
 class Transformer(nn.Module):
     pass
-
-
-if __name__ == "__main__":
-
-    torch.manual_seed(42)
-    batch_size = 2
-    seq_len = 10
-    d_model = 64
-    num_heads = 4
-    mha = MHA(d_model=d_model, num_heads=num_heads, dropout=0.0)
-    x = torch.randn(batch_size, seq_len, d_model)
-    output, weights = mha(x, x, x)
-    # Shape checks
-    assert output.shape == (batch_size, seq_len, d_model)
-    assert weights.shape == (batch_size, num_heads, seq_len, seq_len)
-    # Attention weights should sum to 1 across keys (before dropout)
-    assert torch.allclose(
-        weights.sum(dim=-1),
-        torch.ones(batch_size, num_heads, seq_len),
-        atol=1e-6,
-    )
-    # Numerical stability
-    assert torch.isfinite(output).all() and torch.isfinite(weights).all()
-    print("pass")
-    print(f"Input:   {x.shape}")
-    print(f"Output:  {output.shape}")
-    print(f"Weights: {weights.shape}")
